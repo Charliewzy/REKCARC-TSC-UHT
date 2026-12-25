@@ -1,0 +1,296 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[chinese, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont[chinese]{rm}{Noto Sans CJK SC}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage[european, american voltages, cute inductors]{circuitikz}
+\usepackage{hyperref}
+
+\definecolor{thupurple}{HTML}{5B21B6}
+\newcommand{\blank}[1][2.2cm]{\underline{\hspace{#1}}}
+
+\title{\textbf{\Large 《电子学基础》期末考试试题（回忆版，全部题目）}}
+\author{Charlie}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+\noindent\rule{\textwidth}{0.8pt}
+
+% ============================================================
+\section*{一、}
+% ============================================================
+
+\begin{enumerate}[leftmargin=2em, itemsep=0.8em]
+
+  \item 已知某二端网络在关联参考方向下的电压、电流相量分别为 $\dot{U} = 1\angle 80^\circ\,\text{V}$、$\dot{I} = 2\angle 35^\circ\,\text{A}$，则该网络的复功率 $\overline{S} = \blank[2.8cm]$，有功功率 $P = \blank[2cm]$，无功功率 $Q = \blank[2cm]$，视在功率 $S = \blank[2cm]$。
+
+  \item 如图所示电路中，已知端电压与电流瞬时值分别为 $u(t) = 2\sin(100\pi t + 60^\circ)\,\text{V}$，$i(t) = -\cos(100\pi t - 120^\circ)\,\text{A}$，则该正弦量的角频率 $\omega = \blank[2.2cm]$，频率 $f = \blank[1.8cm]$，周期 $T = \blank[1.8cm]$；电压有效值 $U = \blank[1.8cm]$，电流有效值 $I = \blank[1.8cm]$；相位差 $\varphi_u - \varphi_i = \blank[1.8cm]$；负载 $Z$ 为 \blank[1.8cm] 负载；复阻抗模 $|Z| = \blank[1.8cm]$，阻抗角 $\varphi = \blank[1.8cm]$。
+
+  \begin{center}
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,1.6) to[short, o-, i=$\dot{I}$] (2.4,1.6)
+          to[generic, l=$Z$] (2.4,0)
+          to[short, -o] (0,0);
+    \draw (0,1.6) to[open, v=$\dot{U}$] (0,0);
+  \end{circuitikz}
+  \end{center}
+
+  \item 如图所示电路中，所有电阻的阻值均为 $1\,\Omega$，则端口 $A$、$B$ 间的等效电阻 $R_{AB} = \blank[2cm]$。
+
+  \begin{center}
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) node[below left]{$A$} to[R] (0,2.2)
+          to[R] (2.4,2.2)
+          to[R] (4.8,2.2) node[above right]{$B$}
+          to[R] (4.8,0)
+          to[R] (2.4,0)
+          to[R] (0,0);
+    \draw (2.4,2.2) to[R, *-*] (2.4,0);
+    \fill (0,0) circle (2pt);
+    \fill (4.8,2.2) circle (2pt);
+  \end{circuitikz}
+  \end{center}
+
+  \item 如图所示正弦稳态电路中，电源电压有效值 $U = 0.1\,\text{V}$，频率 $f = 10^8\,\text{Hz}$。当电阻 $R$ 上获得最大有功功率时，$C = \blank[2.2cm]$，$R = \blank[2.2cm]$，此时 $R$ 上获得的最大功率 $P_{\max} = \blank[2.2cm]$。
+
+  \begin{center}
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) to[european voltage source, l=$U$] (0,2.4)
+          to[R, l=$50\,\Omega$] (2.4,2.4)
+          to[L, l=$10^{-7}\,\text{H}$] (4.8,2.4)
+          to[short, -*] (5.6,2.4)
+          to[short] (7.4,2.4)
+          to[R, l=$R$] (7.4,0)
+          to[short] (0,0);
+    \draw (5.6,2.4) to[C, l=$C$, *-*] (5.6,0);
+    \node[right] at (0.12,1.8) {$+$};
+    \node[right] at (0.12,0.6) {$-$};
+  \end{circuitikz}
+  \end{center}
+
+  \item 如图所示含线性无源电阻网络的电路中，当 $U_1 = 8.4\,\text{V}$、$U_2 = 0\,\text{V}$、$R = 2\,\Omega$ 时，测得 $I_1 = 1.2\,\text{A}$、$I_2 = -0.4\,\text{A}$；则当 $U_1 = 8\,\text{V}$、$U_2 = 3\,\text{V}$、$R = 0\,\Omega$ 时，$I_1 = \blank[2cm]$。
+
+  \begin{center}
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) to[european voltage source, l=$U_1$] (0,2.2)
+          to[short, i=$I_1$] (0.9,2.2)
+          to[R, l=$R$] (2.5,2.2)
+          -- (3.0,2.2);
+    \draw (0,0) -- (3.0,0);
+    \node[right] at (0.12,1.65) {$+$};
+    \node[right] at (0.12,0.55) {$-$};
+    \draw[thick] (3.0,-0.3) rectangle (5.2,2.5);
+    \node[align=center] at (4.1,1.1) {线性\\电阻网络};
+    \draw (6.8,0) to[european voltage source, l_=$U_2$] (6.8,2.2)
+          to[short, i_=$I_2$] (5.2,2.2);
+    \draw (6.8,0) -- (5.2,0);
+    \node[left] at (6.68,1.65) {$+$};
+    \node[left] at (6.68,0.55) {$-$};
+  \end{circuitikz}
+  \end{center}
+
+  \item 对于一个 6 位理想 A/D 转换器，其理想信噪比 $\text{SNR} = \blank[2cm]$；若基准电压 $V_{\text{REF}}$ 对应全 1 输出，则最小量化间隔 $\text{LSB} = \blank[2.2cm]$；若实测信号噪声失真比 $\text{SNDR} = 35\,\text{dB}$，则有效位数 $\text{ENOB} = \blank[2cm]$；在 Flash A/D 转换器中，比较器输出为 \blank[2cm] 码，应转化为 \blank[2cm] 码作为最终输出。
+
+  \item 增强型 NMOS 工作在线性区的条件为 \blank[4.2cm]；增强型 PMOS 工作在饱和区的条件为 \blank[4.2cm]。
+
+  \item 如图所示动态电路中，$R = 500\,\Omega$，$C_1 = C_2 = 20\,\mu\text{F}$。开关 $K$ 由位置 2 打到位置 1 后，电路的时间常数 $\tau = \blank[2cm]$。
+
+  \begin{center}
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) to[european voltage source, l=$U_1$] (0,2.6)
+          to[C, l=$C_1$] (2.4,2.6);
+    \node[right] at (0.12,1.9) {$+$};
+    \node[right] at (0.12,0.7) {$-$};
+    \draw (2.4,2.6) node[above]{1} circle (1.5pt);
+    \draw (4.2,2.6) node[above]{2} circle (1.5pt);
+    \draw (3.3,2.0) circle (1.5pt);
+    \draw[thick] (3.3,2.0) -- (4.1,2.55);
+    \node[right] at (3.7,2.1) {$K$};
+    \draw (3.3,2.0) to[R, l=$R$] (3.3,0.9)
+          to[C, l=$C_2$] (3.3,0);
+    \draw (5.4,0) to[european voltage source, l_=$U_2$] (5.4,2.6)
+          -- (4.2,2.6);
+    \node[left] at (5.28,1.9) {$+$};
+    \node[left] at (5.28,0.7) {$-$};
+    \draw (0,0) -- (5.4,0);
+  \end{circuitikz}
+  \end{center}
+
+\end{enumerate}
+
+% ============================================================
+\section*{二、}
+% ============================================================
+
+如图所示正弦稳态电路，指出下列各结果是否正确；若有错，试将其改正。
+
+\begin{center}
+\begin{circuitikz}[scale=0.9, transform shape]
+  \draw (0,2.2) to[short, o-, i=$\dot{I}$] (1.2,2.2)
+        to[L, l=$j\omega L$, v=$\dot{U}_L$] (4.0,2.2)
+        -- (4.8,2.2)
+        to[R, l_=$R$, v^<=$\dot{U}_R$] (4.8,0)
+        to[short, -o] (0,0);
+  \draw (0,2.2) to[open, v=$\dot{U}$] (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{minipage}[t]{0.48\textwidth}
+  (1) $I = \dfrac{U}{R + \omega L}$ \\[0.6em]
+  (2) $\overline{S} = U^2 Y$ \\[0.6em]
+  (3) $Q = \dfrac{U_L^2}{j\omega L}$ \\[0.6em]
+  (4) $\dot{U} = \dot{U}_L + \dot{U}_R$
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  (5) $P = \dfrac{U_R^2}{R}$ \\[0.6em]
+  (6) $Z = -R + j\omega L$ \\[0.6em]
+  (7) $Y = \dfrac{1}{R} + \dfrac{1}{j\omega L}$ \\[0.6em]
+  (8) $S = I^2 Z$
+\end{minipage}
+
+% ============================================================
+\section*{三、}
+% ============================================================
+
+利用理想运算放大器实现指数运算电路，画出电路图，推导其输入输出关系式，并画出输出特性曲线。
+
+% ============================================================
+\section*{四、}
+% ============================================================
+
+如图所示为 4 位倒 T 型（$R\text{--}2R$）D/A 转换器电路，请给出该 D/A 转换器的输出函数 $V_{\text{out}}$，并解释其工作原理。
+
+\begin{center}
+\begin{circuitikz}[scale=0.82, transform shape]
+  % Top R-2R ladder
+  \draw (0,4.2) node[left]{$V_{\text{REF}}$} to[short, o-*] (0.8,4.2)
+        to[R, l=$R$] (2.8,4.2)
+        to[R, l=$R$] (4.8,4.2)
+        to[R, l=$R$] (6.8,4.2)
+        -- (8.2,4.2) to[R, l=$2R$] (8.2,2.2) node[ground]{};
+
+  % Vertical 2R branches and switches
+  \foreach \x/\idx in {0.8/3, 2.8/2, 4.8/1, 6.8/0} {
+    \draw (\x,4.2) to[R, l=$2R$, i_=$I_{\idx}$, *-] (\x,2.2);
+    \draw (\x,2.2) circle (1.5pt);
+    \draw[thick] (\x,2.2) -- (\x-0.3,1.55);
+    \node[below] at (\x-0.45,1.5) {\tiny $D_{\idx}$};
+    % Left throw (to ground bus y=0.6)
+    \draw (\x-0.35,1.5) circle (1.2pt);
+    \draw (\x-0.35,1.5) -- (\x-0.35,0.6);
+    \fill (\x-0.35,0.6) circle (1.5pt);
+    % Right throw (to virtual ground bus y=1.1)
+    \draw (\x+0.35,1.5) circle (1.2pt);
+    \draw (\x+0.35,1.5) -- (\x+0.35,1.1);
+    \fill (\x+0.35,1.1) circle (1.5pt);
+  }
+
+  % Ground bus (y=0.6) and Virtual ground bus (y=1.1)
+  \draw (0.45,0.6) -- (9.0,0.6) node[ground]{};
+  \draw (1.15,1.1) -- (9.2,1.1);
+
+  % Op-amp
+  \node[op amp] (opamp) at (10.4,0.6) {};
+  \draw (9.2,1.1) -- (opamp.-);
+  \draw (9.0,0.6) |- (opamp.+);
+  \draw (opamp.out) to[short, -o] (12.2,0.6) node[right]{$V_{\text{out}}$};
+  \draw (9.2,1.1) |- (9.4,2.4) to[R, l=$R_F$] (11.6,2.4) -| (opamp.out);
+\end{circuitikz}
+\end{center}
+
+% ============================================================
+\section*{五、}
+% ============================================================
+
+如图所示正弦稳态电路中，已知电源电压有效值 $U = 220\,\text{V}$，频率 $f = 50\,\text{Hz}$，三个交流电流表读数（有效值）分别为 $A_1 = 4\,\text{A}$、$A_2 = 2\,\text{A}$、$A_3 = 3\,\text{A}$，且已知 $Z$ 为感性负载。试画出电路的相量图，并求电阻 $R$ 与复阻抗 $Z$。
+
+\begin{center}
+\begin{circuitikz}[scale=0.85, transform shape]
+  \draw (0,2.8) to[short, o-] (0.8,2.8)
+        to[rmeter, t=$A_1$] (2.4,2.8)
+        to[short, -*] (3.2,2.8)
+        -- (5.4,2.8)
+        to[rmeter, t=$A_3$] (5.4,1.5)
+        to[generic, l=$Z$] (5.4,0)
+        -- (0,0) node[ocirc]{};
+  \draw (3.2,2.8) to[rmeter, t=$A_2$] (3.2,1.5)
+        to[R, l=$R$] (3.2,0) node[circ]{};
+  \draw (0,2.8) to[open, v=$U$] (0,0);
+\end{circuitikz}
+\end{center}
+
+% ============================================================
+\newpage
+\section*{参考答案}
+% ============================================================
+
+\subsection*{一、}
+\begin{enumerate}[leftmargin=2em, itemsep=0.5em]
+  \item $\overline{S} = \dot{U}\dot{I}^* = 2\angle 45^\circ = \sqrt{2} + j\sqrt{2}\,\text{VA}$（约 $1.41 + j1.41\,\text{VA}$）；$P = \sqrt{2}\,\text{W} \approx 1.41\,\text{W}$；$Q = \sqrt{2}\,\text{var} \approx 1.41\,\text{var}$；$S = 2\,\text{VA}$。
+  \item 由 $i(t) = -\cos(100\pi t - 120^\circ) = \sin(100\pi t + 150^\circ)\,\text{A}$，得：$\omega = 100\pi\,\text{rad/s} \approx 314.16\,\text{rad/s}$；$f = 50\,\text{Hz}$；$T = 0.02\,\text{s}$；$U = \sqrt{2}\,\text{V} \approx 1.414\,\text{V}$；$I = \frac{\sqrt{2}}{2}\,\text{A} \approx 0.707\,\text{A}$；$\varphi_u - \varphi_i = -90^\circ$；\textbf{容性}负载；$|Z| = 2\,\Omega$；$\varphi = -90^\circ$。
+  \item $R_{AB} = \dfrac{7}{5}\,\Omega = 1.4\,\Omega$（将 7 电阻双网孔化为非平衡电桥，利用对称性或 $\text{Y}\text{--}\Delta$ 变换即可得）。
+  \item $C = \dfrac{L}{R_i^2 + (\omega L)^2} \approx 15.51\,\text{pF}$；$R = \dfrac{R_i^2 + (\omega L)^2}{R_i} = 50 + 8\pi^2 \approx 129.0\,\Omega$；$P_{\max} = \dfrac{U^2}{4R_i} = 50\,\mu\text{W}$。
+  \item 由特勒根定理（互易定理）得 $6 I_1^{(b)} = 8 \times 1.2 + 3 \times (-0.4) = 8.4$，故 $I_1 = 1.4\,\text{A}$。
+  \item $\text{SNR} = 6.02 \times 6 + 1.76 = 37.88\,\text{dB}$；$\text{LSB} = \dfrac{V_{\text{REF}}}{63}$；$\text{ENOB} = \dfrac{35 - 1.76}{6.02} \approx 5.52\,\text{bit}$；\textbf{温度计}码；\textbf{二进制}码。
+  \item NMOS 线性区：$V_{GS} > V_{th}$ 且 $V_{DS} < V_{GS} - V_{th}$（或 $V_{GD} > V_{th}$）；PMOS 饱和区：$V_{GS} < V_{th}$ 且 $V_{DS} < V_{GS} - V_{th}$（或 $V_{GD} > V_{th}$）。
+  \item 独立源 $U_1$ 置零后 $C_1$ 与 $C_2$ 串联，$C_{\text{eq}} = 10\,\mu\text{F}$，故 $\tau = R C_{\text{eq}} = 5\,\text{ms}$。
+\end{enumerate}
+
+\subsection*{二、}
+仅 (5) 正确，其余均错：
+\begin{itemize}[leftmargin=2em, itemsep=0.25em]
+  \item (1) 错，改为 $I = \dfrac{U}{\sqrt{R^2 + (\omega L)^2}}$；
+  \item (2) 错，改为 $\overline{S} = U^2 Y^*$；
+  \item (3) 错，改为 $Q = \dfrac{U_L^2}{\omega L}$；
+  \item (4) 错，因 $\dot{U}_R$ 参考极性反向，改为 $\dot{U} = \dot{U}_L - \dot{U}_R$；
+  \item (5) 正确；
+  \item (6) 错，改为 $Z = R + j\omega L$；
+  \item (7) 错，改为 $Y = \dfrac{1}{R + j\omega L}$；
+  \item (8) 错，改为 $\overline{S} = I^2 Z$（或 $S = I^2 |Z|$）。
+\end{itemize}
+
+\subsection*{三、}
+反相输入端接二极管 $D$（阳极接 $V_I$、阴极接运放“$-$”端），反馈支路接电阻 $R_F$，“$+$”端接地。电路图如下所示：
+
+\begin{center}
+\begin{circuitikz}[scale=0.85, transform shape]
+  \draw (0,0) node[left]{$V_I$} to[D, l=$D$, o-*] (2.4,0) coordinate (N) -- (3.0,0)
+        node[op amp, anchor=-] (opamp) {};
+  \draw (N) |- (3.2,1.4) to[R, l=$R_F$] (5.4,1.4) -| (opamp.out);
+  \draw (opamp.+) -- ++(-0.5,0) node[ground]{};
+  \draw (opamp.out) to[short, *-o] ++(1.0,0) node[right]{$V_O$};
+\end{circuitikz}
+\end{center}
+
+由虚短（$V_N = 0$）和虚断（$I_N = 0$）得：
+\[
+V_O = -I_D R_F = -I_S R_F \left(e^{\frac{V_I}{V_T}} - 1\right) \approx -I_S R_F e^{\frac{V_I}{V_T}} \quad (V_I \gg V_T \approx 26\,\text{mV})
+\]
+输出特性曲线：当 $V_I \le 0$ 时 $V_O \approx 0$；当 $V_I > 0$ 时 $V_O$ 在第四象限随 $V_I$ 呈负指数快速下降，直至运放进入限幅区饱和在 $V_{OL}$。
+
+\subsection*{四、}
+\textbf{工作原理：}运放“$+$”端接地，在线性工作区“$-$”端为虚地（$0\,\text{V}$）。无论数字位 $D_i$ 取 0 或 1，各 $2R$ 支路下端均接真地或虚地，故梯形网络节点电位与支路电流恒定。由右向左递推，每级等效电阻均为 $2R \parallel 2R + R = 2R$，总输入电阻为 $R$，各支路电流逐级二分：$I_3 = \frac{V_{\text{REF}}}{2R}$，$I_2 = \frac{V_{\text{REF}}}{4R}$，$I_1 = \frac{V_{\text{REF}}}{8R}$，$I_0 = \frac{V_{\text{REF}}}{16R}$。当 $D_i = 1$ 时该支路电流汇入运放反相端经 $R_F$ 转为输出电压。
+
+\textbf{输出函数：}
+\[
+V_{\text{out}} = -R_F \sum_{i=0}^{3} D_i I_i = -\frac{R_F}{R}\cdot\frac{V_{\text{REF}}}{2^4}\sum_{i=0}^{3} D_i \cdot 2^i
+\]
+
+\subsection*{五、}
+\begin{itemize}[leftmargin=2em, itemsep=0.3em]
+  \item $R = \dfrac{U}{I_2} = \dfrac{220}{2} = 110\,\Omega$。
+  \item 以 $\dot{U} = 220\angle 0^\circ\,\text{V}$ 为参考相量，则 $\dot{I}_2 = 2\angle 0^\circ\,\text{A}$ 与 $\dot{U}$ 同相；因 $Z$ 为感性负载，$\dot{I}_3$ 滞后 $\dot{U}$ 角度 $\varphi_Z$，且 $\dot{I}_1 = \dot{I}_2 + \dot{I}_3$ 构成边长为 $2, 3, 4$ 的电流三角形。
+  \item 由余弦定理：$I_1^2 = I_2^2 + I_3^2 + 2 I_2 I_3 \cos\varphi_Z \Rightarrow 16 = 4 + 9 + 12\cos\varphi_Z \Rightarrow \cos\varphi_Z = 0.25$，得 $\varphi_Z \approx 75.52^\circ$，$\sin\varphi_Z = \frac{\sqrt{15}}{4} \approx 0.9682$。
+  \item $|Z| = \dfrac{U}{I_3} = \dfrac{220}{3} \approx 73.33\,\Omega$，故 $Z = 73.33\angle 75.52^\circ\,\Omega \approx 18.33 + j71.00\,\Omega$（对应等效串联参数 $R_Z \approx 18.33\,\Omega$，$L_Z \approx 0.226\,\text{H}$）。
+\end{itemize}
+
+\end{document}
